@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × CrowdStrike | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> CrowdStrike Marketing Leadership · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight, depth, and deliverables Gather produces for cybersecurity brands — from buyer perception and messaging testing to competitive positioning and demand-gen optimization. All within 7 days of project kick-off.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for CrowdStrike</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: MESSAGING & CONCEPT TESTING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Platform Messaging Concept Test</h2>
+        <div class="study-tag">Falcon Platform Positioning & Campaign Validation · n=347 · 5 Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Five messaging concepts for the Falcon platform were evaluated via adaptive conversational interviews with IT security decision-makers. Respondents engaged in dialogue that probed initial reactions to headline claims, credibility of AI-native positioning, competitive differentiation vs. Palo Alto Networks Cortex, Microsoft Defender, and SentinelOne Singularity — and willingness to engage with sales.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">81%</div><div class="lbl">Top Concept Resonance</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Message Credibility</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Would Request Demo</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Concept Scorecard Chart -->
+      <div class="card">
+        <div class="card-label">Messaging Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <!-- Demo Request Intent by Concept -->
+      <div class="card">
+        <div class="card-label">Demo Request Intent Distribution</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Engagement Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Price / TCO concern</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--mars-red);">52%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Vendor consolidation fatigue</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--coral);">41%</div></div></div>
+        <div class="bar-item"><span class="bar-label">"AI-native" skepticism</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--gold);">37%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Migration complexity</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--teal);">29%</div></div></div>
+        <div class="bar-item"><span class="bar-label">July 2024 incident recall</span><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--violet);">23%</div></div></div>
+      </div>
+    </div>
+
+    <!-- Verbatims -->
+    <div class="verbatim-grid">
+      <div class="verbatim">"'We stop breaches' is the strongest claim in the space. It's not about features — it's about outcome. That line alone makes me want to take the call."<div class="v-meta">— CISO, Mid-Market SaaS, Concept A "Outcome-First"</div></div>
+      <div class="verbatim">"Every vendor says AI-native now. CrowdStrike needs to show me the telemetry advantage — the trillion-events-per-day thing — not just the buzzword."<div class="v-meta">— VP Security Ops, Financial Services, Concept C "AI-Native Platform"</div></div>
+      <div class="verbatim">"The single-agent architecture story is what got us to switch from Symantec three years ago. Lead with that — it's your moat and nobody else can honestly claim it."<div class="v-meta">— Director IT, Healthcare, Concept B "Single Agent"</div></div>
+      <div class="verbatim">"I'll be honest — the outage last July is still in my boss's head. Any messaging needs to address resilience head-on, not pretend it didn't happen."<div class="v-meta">— Security Architect, Retail, Concept E "Always-On Protection"</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Perception & Competitive Tracker</h2>
+        <div class="study-tag">Cross-Platform Perception & Trust Equity · n=483 · 7 Vendors Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">Security practitioners described their relationship with CrowdStrike Falcon and six competitors through spontaneous word association, projective exercises ("If this vendor were a colleague…"), and competitive trade-off scenarios forcing choices between CrowdStrike, Palo Alto Networks, SentinelOne, Microsoft Defender, Fortinet, Trend Micro, and Sophos.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+47</div><div class="lbl">CrowdStrike Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+39</div><div class="lbl">Palo Alto Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">+31</div><div class="lbl">SentinelOne Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3.4×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Perceptual Map -->
+      <div class="card">
+        <div class="card-label">Perceptual Map — Endpoint Security Landscape</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Best-in-Class</div>
+          <div class="pm-label bottom">Good Enough</div>
+          <div class="pm-label left">Point Solution</div>
+          <div class="pm-label right">Unified Platform</div>
+        </div>
+      </div>
+      <!-- Emotional Territory -->
+      <div class="card">
+        <div class="card-label">Perception Territory Ownership</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Sentiment Over Time -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Sentiment Trend — Quarterly Narrative Shift (Indexed to 100)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"CrowdStrike is the vendor I trust to actually stop a breach at 2am. Palo Alto has great tech but their platform feels like six products bolted together."<div class="v-meta">— CISO, E-Commerce, Spontaneous Association</div></div>
+      <div class="verbatim">"If CrowdStrike were a colleague, it'd be the senior engineer who's brilliant but had one really bad day last summer. You still trust them — but you remember."<div class="v-meta">— VP IT, Manufacturing, Projective Exercise</div></div>
+      <div class="verbatim">"Microsoft Defender is 'free' but you pay in alert fatigue and SOC headcount. CrowdStrike costs more upfront but my team actually sleeps at night."<div class="v-meta">— Director SecOps, Insurance, Competitive Trade-off</div></div>
+      <div class="verbatim">"SentinelOne is scrappy and hungry — they remind me of CrowdStrike five years ago. That's what should worry CrowdStrike's marketing team."<div class="v-meta">— Security Architect, Tech, Competitive Trade-off</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: BUYING OCCASION & TRIGGER MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Buying Trigger & Decision Journey Mapping</h2>
+        <div class="study-tag">Demand Space Discovery · n=412 · 1,389 Purchase Moments Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through their most recent security platform evaluation or renewal in dialogue form. Our AI moderator probed on the triggering event, stakeholders involved, vendors shortlisted, elimination criteria, and final decision drivers — surfacing 11 distinct buying triggers, including 3 emergent demand spaces not present in CrowdStrike's current demand-gen playbook.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">11</div><div class="lbl">Buying Triggers Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Emergent Demand Spaces</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">6.2 mo</div><div class="lbl">Avg. Decision Cycle</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,389</div><div class="lbl">Purchase Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Buying Trigger Intensity by Company Size & Vertical</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <!-- Demand Space Chart -->
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Buying Triggers by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_triggers"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Emergent Demand Spaces</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "AI Security Panic Buy"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Board-level urgency around securing AI workloads and LLM deployments. CISOs are being asked "what's our AI security strategy?" with no answer yet. Buyers want a vendor who can protect AI agents and models natively. <strong>Fastest-growing trigger — 34% of evaluations in Q1 2026.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "Cyber Insurance Mandate"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Insurance carriers now require specific EDR/XDR capabilities. Mid-market companies are being forced to upgrade from legacy AV to meet policy requirements. <strong>18% of mid-market evaluations triggered by insurance, up from 6% in 2024.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🛡️ "Post-Breach Platform Reset"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Organizations that experienced a breach in the past 12 months are ripping and replacing their entire security stack. These buyers move 3× faster and have 2.4× larger budgets than standard renewal cycles. <strong>CrowdStrike's IR services create a natural on-ramp.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Our board read about the MGM breach and I had an emergency meeting the next Monday. Budget appeared overnight. We went from 'evaluating in Q3' to 'deploy by Friday.'"<div class="v-meta">— CISO, Hospitality, Breach-Triggered Evaluation</div></div>
+      <div class="verbatim">"Our cyber insurance renewal came back with a requirement for 24/7 managed detection. That's what pushed us to look at Falcon Complete — the insurance company basically chose our vendor for us."<div class="v-meta">— IT Director, Mid-Market Manufacturing</div></div>
+      <div class="verbatim">"We're deploying internal AI agents and our security team has zero visibility into what they're doing. I called CrowdStrike because their AI security messaging was the only one that felt real, not vaporware."<div class="v-meta">— VP Engineering, Series D Startup</div></div>
+      <div class="verbatim">"The real trigger was our SIEM contract expiring. We realized we could consolidate SIEM, EDR, and threat intel into Falcon and actually reduce total vendor count. That's the pitch that won internally."<div class="v-meta">— Director Security Ops, Financial Services</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: SMB & MID-MARKET BUYER COHORT
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>SMB & Mid-Market Buyer Deep Dive</h2>
+        <div class="study-tag">Emerging Buyer Cohort Architecture · n=356 · Companies 50–2,000 Employees</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews with IT and security decision-makers at companies between 50 and 2,000 employees — CrowdStrike's fastest-growing addressable segment. Respondents engaged with vendor comparison exercises, budget trade-off scenarios, and free-trial experience probes. Completion rate was 3× higher than CrowdStrike's last email survey to this audience.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">17.8 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">63%</div><div class="lbl">Price-First Decision</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">44%</div><div class="lbl">Currently Using Free/Built-in</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">How SMBs Discover Security Vendors</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Decision Factor Importance vs. CrowdStrike Delivery</div>
+        <div class="chart-wrap"><canvas id="c4_factors"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">SMB Brand Consideration Index (Unaided)</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">Microsoft Defender</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--mars-blue);">74</div></div></div>
+          <div class="bar-item"><span class="bar-label">CrowdStrike</span><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--teal);">61</div></div></div>
+          <div class="bar-item"><span class="bar-label">SentinelOne</span><div class="bar-track"><div class="bar-fill" style="width:47%;background:var(--gold);">47</div></div></div>
+          <div class="bar-item"><span class="bar-label">Sophos</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--text2);">43</div></div></div>
+          <div class="bar-item"><span class="bar-label">Palo Alto Networks</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--text2);">38</div></div></div>
+          <div class="bar-item"><span class="bar-label">Bitdefender</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--text2);">31</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What SMB Buyers Say About CrowdStrike</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Best Detection</span>
+          <span class="seg-tag">Enterprise-Grade</span>
+          <span class="seg-tag">Fast Deployment</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Too Expensive</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Enterprise Brand, Not "For Us"</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"CrowdStrike is the one I'd pick if money were no object. But I'm a 200-person company — I can't justify $45/endpoint when Defender is 'free' with my E5 license."<div class="v-meta">— IT Manager, 180 employees</div></div>
+        <div class="verbatim">"I tried the Falcon free trial and it was genuinely impressive — found three things Sophos missed. But when I got the quote, my CFO laughed. We need an SMB-friendly tier."<div class="v-meta">— Director IT, 420 employees</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: POST-INCIDENT TRUST & RESILIENCE NARRATIVE
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🛡️</div>
+      <div>
+        <h2>Trust Recovery & Resilience Narrative Study</h2>
+        <div class="study-tag">Post-Incident Brand Equity & Loyalty Architecture · n=441 · 4 Trust Segments Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">Following the July 2024 content update incident, CrowdStrike's brand story has evolved. This study explored how current customers, prospects, and churned accounts perceive CrowdStrike's response, remediation efforts, and forward-looking resilience commitments. Conversations averaged 21 minutes — respondents had strong feelings and wanted to be heard.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Trust Segments Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation Length</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">76%</div><div class="lbl">Would Still Recommend</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">11%</div><div class="lbl">Actively Evaluated Alternatives</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Trust Recovery Trajectory — Customer vs. Prospect</div>
+        <div class="chart-wrap"><canvas id="c5_trust"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Trust & Loyalty Segments</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">✊ Loyal Advocates (41%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Acknowledged the incident but view CrowdStrike's response as exemplary. Trust actually increased. "Every vendor will have a bad day — what matters is what happens next."</p>
+          </div>
+          <div style="background:rgba(0,61,165,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-blue);margin-bottom:4px;">🤝 Cautious Renewers (28%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Renewed but negotiated harder terms. Want more transparency on QA processes and staged rollouts. Need ongoing reassurance, not just a one-time mea culpa.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">👀 Watching & Waiting (20%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Prospects who paused evaluations. Not hostile but need to see 12+ months of clean operation. Influenced heavily by peer references and Gartner rankings.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🚪 Moved On (11%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Switched to SentinelOne or Palo Alto. Decision was often political (board/CEO mandate) rather than technical. Still acknowledge CrowdStrike's detection superiority.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resilience Messaging Effectiveness -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Resilience Messaging Effectiveness — Which Narrative Restores Trust?</div>
+      <div class="chart-wrap"><canvas id="c5_messaging"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Honestly, the way George Kurtz handled it made me trust CrowdStrike more, not less. He didn't hide. Compare that to SolarWinds — night and day."<div class="v-meta">— CISO, Healthcare, Loyal Advocate</div></div>
+      <div class="verbatim">"We renewed but I made them add SLA commitments on staged rollouts and testing. If it happens again without those controls, we're gone."<div class="v-meta">— VP IT, Logistics, Cautious Renewer</div></div>
+      <div class="verbatim">"My CEO saw the headlines and said 'are we on CrowdStrike?' That one question cost me three months of justification. I need marketing air cover for internal stakeholders."<div class="v-meta">— Director Security, Retail, Cautious Renewer</div></div>
+      <div class="verbatim">"We switched to SentinelOne after the incident. Technically it's slightly worse but politically it was impossible to renew. If CrowdStrike had given me an executive-facing trust package, I might have saved the deal internally."<div class="v-meta">— CISO, Financial Services, Moved On</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for CrowdStrike</div>
+    <p class="s-desc">We recommend starting with the messaging concept test or SMB buyer study — high-impact, fast time-to-value, and immediately actionable for your team.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: MESSAGING CONCEPT TEST ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Outcome-First"', 'Concept B\n"Single Agent"', 'Concept C\n"AI-Native"', 'Concept D\n"Platform\nConsolidation"', 'Concept E\n"Always-On"'],
+    datasets: [
+      {label:'Resonance', data:[81,74,68,72,63], backgroundColor:COLORS.blue},
+      {label:'Credibility', data:[77,82,59,71,66], backgroundColor:COLORS.teal},
+      {label:'Differentiation', data:[73,78,64,61,48], backgroundColor:COLORS.gold},
+      {label:'Demo Intent', data:[68,62,51,58,44], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely request demo','Probably request','Might request','Probably not','Definitely not'],
+    datasets: [
+      {label:'Concept A', data:[24,34,23,14,5], backgroundColor:COLORS.blue},
+      {label:'Concept B', data:[19,33,26,16,6], backgroundColor:COLORS.teal},
+      {label:'Concept D', data:[16,31,28,18,7], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const brands = [
+  {name:"CrowdStrike", x:68, y:24, size:44, color:COLORS.blue},
+  {name:"Palo Alto Networks", x:72, y:32, size:40, color:COLORS.gold},
+  {name:"SentinelOne", x:58, y:36, size:34, color:COLORS.teal},
+  {name:"Microsoft Defender", x:75, y:58, size:42, color:COLORS.text2},
+  {name:"Fortinet", x:62, y:52, size:30, color:COLORS.coral},
+  {name:"Trend Micro", x:38, y:58, size:28, color:COLORS.text2},
+  {name:"Sophos", x:42, y:48, size:26, color:COLORS.violet},
+];
+const map = document.getElementById('percMap');
+brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Detection Efficacy', 'Ease of Deploy', 'Trust', 'Innovation', 'Value/TCO', 'Support Quality'],
+    datasets: [
+      {label:"CrowdStrike", data:[92,78,74,86,58,81], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Palo Alto Networks", data:[84,62,72,79,54,68], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+      {label:"SentinelOne", data:[79,81,68,74,72,71], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:10,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q2 2024','Q3 2024\n(Post-Incident)','Q4 2024','Q1 2025','Q2 2025','Q1 2026'],
+    datasets: [
+      {label:"CrowdStrike", data:[100,72,81,89,94,97], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:5},
+      {label:"Palo Alto Networks", data:[100,104,106,105,103,104], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"SentinelOne", data:[100,112,115,113,111,109], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"Microsoft Defender", data:[100,101,103,106,108,111], borderColor:COLORS.text2, backgroundColor:COLORS.text2, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:60,max:120,ticks:{callback:v=>v}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: BUYING TRIGGER HEATMAP ═══
+const heatData = {
+  rows: ['Breach / incident response','Vendor consolidation','Insurance mandate','AI security urgency','Compliance / audit','Contract renewal cycle','Board directive','New CISO hire'],
+  cols: ['SMB\n<200','Mid-Mkt\n200–2K','Mid-Ent\n2K–10K','Enterprise\n10K+','Finance','Healthcare','Tech','Retail'],
+  vals: [
+    [42,58,74,82,78,81,68,76],
+    [28,52,71,84,72,48,78,55],
+    [68,61,38,22,44,52,31,58],
+    [31,48,62,78,55,42,84,38],
+    [72,68,74,81,88,82,58,71],
+    [38,55,62,68,61,58,72,44],
+    [22,38,58,74,68,52,44,61],
+    [18,34,52,61,55,48,62,38],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_triggers'), {
+  type: 'bar',
+  data: {
+    labels: ['Breach /\nIncident','Vendor\nConsolidate','Compliance\nAudit','AI Security\nUrgency','Insurance\nMandate','Contract\nRenewal','Board\nDirective','New CISO\nHire'],
+    datasets: [{
+      data: [78,71,68,62,54,52,48,38],
+      backgroundColor: [COLORS.red, COLORS.blue, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: SMB BUYERS ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Peer Recommendation','Google / Search','Gartner / Analyst','Vendor Website','LinkedIn','Conference / Event','Other'],
+    datasets: [{
+      data: [31,22,18,12,9,5,3],
+      backgroundColor: [COLORS.deep, COLORS.blue, COLORS.teal, COLORS.gold, COLORS.coral, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_factors'), {
+  type: 'bar',
+  data: {
+    labels: ['Price / TCO','Ease of Deployment','Detection Efficacy','Support Quality','Platform Breadth','Brand Reputation','Free Trial'],
+    datasets: [
+      {label:'Importance to SMBs', data:[89,82,78,74,62,58,53], backgroundColor:COLORS.teal},
+      {label:'CrowdStrike Perceived Fit', data:[38,76,91,72,68,82,61], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: TRUST RECOVERY ═══
+new Chart(document.getElementById('c5_trust'), {
+  type: 'line',
+  data: {
+    labels: ['Jun 2024\n(Pre-Incident)','Jul 2024\n(Incident)','Sep 2024','Dec 2024','Mar 2025','Jun 2025','Dec 2025','Mar 2026'],
+    datasets: [
+      {label:"Existing Customers", data:[92,54,63,74,82,87,91,93], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', tension:0.35, pointRadius:5, fill:true},
+      {label:"Prospects", data:[84,41,48,56,64,71,76,79], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', tension:0.35, pointRadius:5, fill:true},
+      {label:"Churned Accounts", data:[88,28,31,35,38,42,44,46], borderColor:COLORS.coral, backgroundColor:'rgba(255,107,107,0.08)', tension:0.35, pointRadius:5, fill:true},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:20,max:100,ticks:{callback:v=>v},title:{display:true,text:'Trust Index →',font:{weight:'600'}}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c5_messaging'), {
+  type: 'bar',
+  data: {
+    labels: ['Transparent\nPost-Mortem','Staged Rollout\nCommitment','Customer\nCompensation','Gartner Leader\nRecognition','George Kurtz\nPersonal Comms','Third-Party\nAudit Results','Enhanced SLA\nGuarantees'],
+    datasets: [
+      {label:'Trust Restoration Impact (Customers)', data:[84,79,62,71,76,73,68], backgroundColor:COLORS.blue},
+      {label:'Trust Restoration Impact (Prospects)', data:[72,68,41,82,54,78,58], backgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+</script>
+</body>
+</html>
